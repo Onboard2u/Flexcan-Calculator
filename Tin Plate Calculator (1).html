@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tin Plate Calculator</title>
+<style>
+:root{--bg:#f3f2f0;--card:#fff;--text:#111;--muted:#6b6b6b;--line:#e2e0dc;--field:#f7f6f4;--accent:#ff4026;--accent2:#d92e17;--hero1:#0d0d0d;--hero2:#2b2b2b;--ok:#0f9d58;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0b0b;--card:#161616;--text:#f2f2f2;--muted:#9a9a9a;--line:#2c2c2c;--field:#0f0f0f;--accent:#ff5238;--accent2:#ff7a63;--hero1:#000;--hero2:#242424}}
+:root[data-theme="dark"]{--bg:#0b0b0b;--card:#161616;--text:#f2f2f2;--muted:#9a9a9a;--line:#2c2c2c;--field:#0f0f0f;--accent:#ff5238;--accent2:#ff7a63;--hero1:#000;--hero2:#242424}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center;padding:18px 14px 28px}
+.wrap{width:100%;max-width:460px}
+.hero{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;border-radius:20px 20px 0 0;padding:22px 22px 20px;position:relative;overflow:hidden;border-bottom:4px solid var(--accent)}
+.hero:after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero:before{content:"";position:absolute;right:50px;bottom:-50px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero small{letter-spacing:.12em;text-transform:uppercase;font-size:11px;opacity:.75}
+.hero h1{margin:4px 0 2px;font-size:24px;letter-spacing:-.01em}
+.hero p{margin:0;font-size:13px;opacity:.8}
+.card{background:var(--card);border:1px solid var(--line);border-top:none;border-radius:0 0 20px 20px;padding:20px 20px 22px;box-shadow:0 10px 30px rgba(0,0,0,.10)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.full{grid-column:1/-1}
+.f label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;margin-bottom:6px}
+.badge{width:22px;height:22px;border-radius:7px;background:var(--accent);color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+.inp{position:relative}
+.inp input{width:100%;font-size:19px;font-weight:600;padding:12px 46px 12px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--field);color:var(--text);transition:border-color .15s,box-shadow .15s}
+.inp input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+.inp .u{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;font-weight:600;color:var(--muted)}
+.results{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.r{border-radius:14px;padding:14px;border:1px solid var(--line);background:var(--field)}
+.r.main{background:linear-gradient(135deg,#ff4a2e,#e02f16);border:none;color:#fff}
+.r span{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;opacity:.75}
+.r b{display:block;margin-top:6px;font-size:26px;letter-spacing:-.02em;word-break:break-word}
+.r em{font-style:normal;font-size:13px;font-weight:600;opacity:.8;margin-left:3px}
+.actions{display:flex;gap:10px;margin-top:14px}
+button{flex:1;padding:12px;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;border:1.5px solid var(--line);background:transparent;color:var(--text)}
+button.pri{background:transparent;border-color:var(--line);color:var(--text)}
+button:active{transform:scale(.98)}
+.formula{margin-top:18px;padding:12px 14px;border-radius:12px;background:var(--field);border:1px dashed var(--line);font-size:12.5px;color:var(--muted);line-height:1.7;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero"><small>Flexcan</small><h1>Tin Plate Calculator</h1><p>Weight and price per sheet</p></div>
+  <div class="card">
+    <div class="grid">
+      <div class="f full"><label><span class="badge">a</span>Thickness</label><div class="inp"><input id="a" type="number" inputmode="decimal" step="any" value="0.23"><span class="u">mm</span></div></div>
+      <div class="f"><label><span class="badge">b</span>Length</label><div class="inp"><input id="b" type="number" inputmode="decimal" step="any" value="927"><span class="u">mm</span></div></div>
+      <div class="f"><label><span class="badge">c</span>Width</label><div class="inp"><input id="c" type="number" inputmode="decimal" step="any" value="892"><span class="u">mm</span></div></div>
+      <div class="f full"><label><span class="badge">d</span>Price per ton</label><div class="inp"><input id="d" type="number" inputmode="decimal" step="any" value="4180"><span class="u">RM</span></div></div>
+    </div>
+    <div class="results">
+      <div class="r"><span>Weight / sheet</span><b><i id="w" style="font-style:normal">–</i><em>kg</em></b></div>
+      <div class="r main"><span>Price / sheet</span><b id="p">–</b></div>
+    </div>
+    <div class="actions"><button id="clr" type="button">Clear</button><button id="cp" class="pri" type="button">Copy price</button></div>
+    <div class="formula">weight = a × b/1000 × c/1000 × 7.85<br>price = weight × d/1000</div>
+  </div>
+</div>
+<script>
+var ids=["a","b","c","d"],el={},last="";
+ids.forEach(function(i){el[i]=document.getElementById(i);el[i].addEventListener("input",calc)});
+function calc(){
+  var v=ids.map(function(i){return parseFloat(el[i].value)});
+  if(v.some(isNaN)){document.getElementById("w").textContent="–";document.getElementById("p").textContent="–";last="";return}
+  var w=v[0]*v[1]/1000*v[2]/1000*7.85, p=w*v[3]/1000;
+  document.getElementById("w").textContent=w.toFixed(4);
+  last=p.toFixed(2);
+  document.getElementById("p").textContent="RM "+last;
+}
+document.getElementById("clr").onclick=function(){ids.forEach(function(i){el[i].value=""});calc();el.a.focus()};
+document.getElementById("cp").onclick=function(){
+  var b=this;if(!last)return;
+  try{navigator.clipboard.writeText(last).then(function(){b.textContent="Copied ✓";setTimeout(function(){b.textContent="Copy price"},1200)})}catch(e){}
+};
+calc();
+</script>
+</body>
+</html>
